@@ -1,18 +1,21 @@
-import { Test, TestingModule } from '@nestjs/testing';
+import { Test } from '@nestjs/testing';
+import { ConfigService } from '@nestjs/config';
 import { SupabaseService } from './supabase.service.js';
 
 describe('SupabaseService', () => {
-  let service: SupabaseService;
+  it('should be defined', async () => {
+    const fakeConfig = {
+      get: () => 'http://localhost:54321',
+      getOrThrow: () => 'http://localhost:54321',
+    };
 
-  beforeEach(async () => {
-    const module: TestingModule = await Test.createTestingModule({
-      providers: [SupabaseService],
+    const module = await Test.createTestingModule({
+      providers: [
+        SupabaseService,
+        { provide: ConfigService, useValue: fakeConfig },
+      ],
     }).compile();
 
-    service = module.get<SupabaseService>(SupabaseService);
-  });
-
-  it('should be defined', () => {
-    expect(service).toBeDefined();
+    expect(module.get(SupabaseService)).toBeDefined();
   });
 });
