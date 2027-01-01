@@ -925,3 +925,4 @@ Example: {"intent":"create","item":"Lunch","amount":500,"date":"${today}","categ
     return NextResponse.json({ error: 'Something went wrong. Please try again.' }, { status: 500 });
   }
 }
+  

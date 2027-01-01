@@ -17,6 +17,11 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+        working-directory: apps/web
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: http://localhost:54321
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: dummy-key
+          SUPABASE_SERVICE_ROLE_KEY: dummy-key
 
   web:
     runs-on: ubuntu-latest
